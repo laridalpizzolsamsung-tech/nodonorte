@@ -1,0 +1,71 @@
+<section class="scr on" id="app">
+<nav class="nav" id="nav">
+<div class="brand"><svg viewBox="0 0 40 40"><path d="M8 32A15 15 0 1 1 32 10" fill="none" stroke="url(#gg)" stroke-width="2.2"/><circle cx="31" cy="10" r="2.6" fill="#e9b44c"/><path d="M20 9l2.2 8.8L31 20l-8.8 2.2L20 31l-2.2-8.8L9 20l8.8-2.2z" fill="#f6d27e"/></svg>NODO NORTE</div>
+<button class="ni" data-p="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+<button class="ni" data-p="mundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18"/></svg><span>Mapa do mundo</span></button>
+<button class="ni" data-p="astral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/></svg><span>Mapa astral</span></button>
+<button class="ni" data-p="desejos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg><span>Desejos</span></button>
+<button class="ni" data-p="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg><span>Relatório completo</span><b class="lk">PRO</b></button>
+<button class="ni" data-p="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><span>Planos</span></button>
+<div class="sp"></div>
+<div class="me"><div class="av" id="av">N</div><div style="flex:1"><b id="me-n" style="font-size:14px"></b><div class="small muted" id="me-p"></div></div></div>
+<button class="ni x" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sair</span></button>
+</nav>
+<main class="main">
+
+<!-- INÍCIO -->
+<div class="pg on" id="p-inicio">
+<div class="top"><div><p class="muted" style="margin:0" id="hoje"></p><h1 id="ola">Olá</h1></div><button class="btn ghost" data-p="mundo">Explorar o mapa do mundo →</button></div>
+<div class="grid3" id="big3"></div>
+<div class="dash">
+<div class="card mini" data-p="mundo"><div class="lab"><h3 style="font-size:18px">Suas linhas no mundo</h3><span class="small muted">Toque para abrir o mapa interativo</span></div><svg id="minimap"></svg></div>
+<div style="display:grid;gap:14px;align-content:start"><div class="card nodec" id="nodec"></div></div>
+</div>
+<div class="card" style="padding:20px"><div class="top" style="margin-bottom:12px"><h3 style="font-size:20px">Lugares que brilham para você</h3><button class="linkbtn" data-p="desejos">Personalizar por desejo →</button></div><div class="places" id="topplaces"></div></div>
+<div class="card up" id="upsell"><div><h3 style="font-size:20px">Desbloqueie a leitura completa</h3><p class="muted" style="margin:4px 0 0">Relatório detalhado, chat com a IA NodoNorte e seus trânsitos mês a mês.</p></div><button class="btn" data-p="planos">Ver planos</button></div>
+</div>
+
+<!-- MUNDO -->
+<div class="pg" id="p-mundo">
+<div class="top"><div><h1>Mapa do mundo</h1><p class="muted" style="margin:4px 0 0">Linhas contínuas: MC e ASC · tracejadas: IC · pontilhadas: DSC</p></div></div>
+<div class="mapwrap" id="mapbox"><svg id="map"></svg>
+<div class="fl search"><input id="msearch" list="cities" placeholder="Buscar uma cidade…"></div>
+<div class="fl zm"><button type="button" id="zin" aria-label="Aproximar">+</button><button type="button" id="zout" aria-label="Afastar">−</button></div>
+<div class="fl card tip" id="tip">Toque em qualquer lugar do mundo</div>
+<div class="fl card drawer" id="drawer"><button class="x" id="dx" aria-label="Fechar">✕</button><div id="side"></div></div>
+<div class="fl flt" id="legend"></div>
+</div></div>
+
+<!-- ASTRAL -->
+<div class="pg" id="p-astral">
+<div class="top"><h1>Mapa astral</h1><p class="muted" id="astinfo" style="margin:0"></p></div>
+<div class="astral"><div class="card wheelc" id="wheelc"><svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Roda do mapa astral"></svg><div class="pread" id="pread"><span class="muted">Passe o mouse ou toque num planeta para ver seus aspectos e o que ele diz sobre você.</span></div></div><div class="prof" id="prof"></div></div>
+</div>
+
+<!-- DESEJOS -->
+<div class="pg" id="p-desejos">
+<div class="top"><div><h1>O que você deseja viver?</h1><p class="muted" style="margin:4px 0 0">Escolha seus desejos e o NodoNorte cruza suas linhas com mais de 120 cidades.</p></div></div>
+<div class="card" style="padding:20px;display:grid;gap:14px"><div class="wishes" id="wishes"></div>
+<form class="ask" id="askf"><input id="ask" placeholder="Ou escreva: quero encontrar um amor e crescer na carreira"><button class="btn">Buscar lugares</button></form></div>
+<div class="rank" id="rank"></div>
+</div>
+
+<!-- RELATÓRIO -->
+<div class="pg" id="p-relatorio">
+<div class="top"><h1>Relatório completo</h1></div>
+<div class="card" style="padding:26px;display:grid;gap:12px;max-width:760px"><h3 style="font-size:22px">Sua leitura personalizada, escrita pela IA NodoNorte</h3><p class="muted" style="margin:0">Perfil completo da personalidade, análise de cada linha, as 10 melhores cidades para cada área da vida, mapa relocado de cada uma e um PDF para guardar.</p><p id="relmsg" style="margin:0"></p><div><button class="btn" data-p="planos" id="relbtn">Desbloquear relatório</button></div></div>
+</div>
+
+<!-- PLANOS -->
+<div class="pg" id="p-planos">
+<div class="top"><div><h1>Escolha seu plano</h1><p class="muted" style="margin:4px 0 0">Valores sugeridos para o lançamento. Ajustamos quando você definir a estratégia.</p></div></div>
+<div class="plans" id="plans"></div>
+<p class="small muted">Protótipo: os botões ativam o plano só nesta demonstração. A cobrança real (Pix, cartão e assinatura) entra na versão com servidor.</p>
+</div>
+</main></section>
+
+<div class="card toast" id="toast" role="status"></div>
+<p class="small muted" style="padding:0 max(4vw,16px) 90px;margin:0" id="disc">Conteúdo para autoconhecimento e reflexão; não substitui orientação profissional. Leituras geradas de forma sistemática a partir do seu cálculo; a IA NodoNorte personaliza o texto nos recursos marcados.</p>
+
+
+<datalist id="cities"></datalist>

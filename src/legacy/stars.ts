@@ -1,0 +1,4 @@
+// @ts-nocheck
+export function stars(){const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[];const rs=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;st=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>[Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.3+.2,Math.random()*6.28])};rs();addEventListener('resize',rs);
+ const red=matchMedia('(prefers-reduced-motion:reduce)').matches;const fr=t=>{cx.clearRect(0,0,cv.width,cv.height);const g=cx.createRadialGradient(cv.width*.8,0,0,cv.width*.8,0,cv.width*.7);g.addColorStop(0,'#24185a66');g.addColorStop(1,'transparent');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);for(const s of st){cx.globalAlpha=.35+.45*Math.sin(t/900+s[3]);cx.fillStyle='#dfe3ff';cx.beginPath();cx.arc(s[0],s[1],s[2]*devicePixelRatio,0,6.28);cx.fill()}cx.globalAlpha=1;if(!red)requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+
