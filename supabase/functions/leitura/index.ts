@@ -10,7 +10,7 @@ const cors = {
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
 // leituras por mês em cada plano (perfil do Grátis: 1 vez na vida)
-const LIMITE: Record<string, number> = { free: 0, rel: 60, plus: 300 };
+const LIMITE: Record<string, number> = { free: 0, rel: 60, plus: 300, experience: 600 };
 const TIPOS = ['perfil', 'lugar', 'desejo'];
 
 const SISTEMA = `Você é a IA do NodoNorte, um app de astrologia e astrocartografia em português do Brasil.
@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({
         model: Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-sonnet-5-5',
-        max_tokens: 1500,
+        max_tokens: tipo === 'perfil' ? 6000 : 3500,
         system: SISTEMA,
         messages: [{ role: 'user', content: pedido(tipo, contexto) }],
       }),
@@ -81,6 +81,8 @@ Deno.serve(async (req) => {
     const out = await r.json();
     const texto = (out.content ?? []).filter((c: any) => c.type === 'text').map((c: any) => c.text).join('\n').trim();
     if (!texto) return json({ erro: 'A IA não retornou texto. Tente de novo.' }, 502);
+    // resposta cortada por tamanho: não salva, para não guardar um texto incompleto
+    if (out.stop_reason === 'max_tokens') { console.log('leitura cortada', tipo); return json({ erro: 'A leitura ficou longa demais e foi interrompida. Tente gerar de novo.' }, 502); }
 
     await admin.from('readings').insert({ user_id: user.id, chart_id, tipo, assunto: String(assunto ?? '').slice(0, 200), conteudo: texto });
     return json({ texto });
